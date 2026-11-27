@@ -1,6 +1,16 @@
 # ESTADO — FinOps-Ecosistema
 
-**Última actualización:** 2026-10-16 (relevo de sesión de FinOps)
+**Última actualización:** 2026-11-25 (cierre parcial de noviembre); el resto de este archivo es del relevo del 2026-10-16.
+
+## Cierre parcial al 2026-11-25 (leer primero)
+
+- **AWS (demo …8663):** octubre completo **61,07 USD, pagado el 15-nov**; noviembre 1–25 **71,57**, proyección 88,5–89,5 (estimación). Presupuesto mensual de 50 **superado** (73,62 gastado); firewall 23,89 de 30; identidad intacto. **El WAF suma 57,58 de los 71,57 (80 %)**: AWS WAF 33,58 más 24,00 del WAF propio de Amplify; las compilaciones de Amplify ya bajaron de 18,28 (oct) a 3,55 (nov), así que no queda palanca de ahorro sin tocar un control protegido. Pendiente de Andres: subir el presupuesto (propuesta ~100) o bajar gasto; lo ejecuta la sesión de SeguroLoTengo. Medición: `mediciones/aws/2026-11-parcial-al-25.md`.
+- **Google:** octubre bruto 35,45 / neto 1,67; noviembre 1–25 bruto 34,09 / neto 1,70. La cuenta C consume un crédito de prueba (10,75 en noviembre; saldo por verificar por Andres); pico de Vertex AI en `rag-generico` del 3 al 9-nov (9,12). Lectura de la cuenta C con la cuenta propietaria del proyecto (desvío de `docs/04` §2.2; decidir otorgar `bigquery.dataViewer` y `jobUser` a `finops-lectura`). `mediciones/gcp/2026-11-parcial-al-25.md`.
+- **Claude:** cobro del 15-nov (200 USD) **pagado**; renueva el 15-dic; octubre 313,37 (200 + uso adicional 113,37). Cuota semanal 73 % (Fable 21 %), reinicia el 27-nov 07:59 UTC.
+- **GitHub (segurolotengopy):** Actions de noviembre bruto ≈509, descuentos ≈509, neto 0; octubre neto 23,53 (por verificar cuánto se cobró con el tope de 10). Pro 4 USD/mes por PayPal.
+- **Sin medir:** OCI (sin CLI y sesión vencida desde el 4-oct; riesgo del bucket de respaldos) y Meta (sin token; el de WAM vence el 30-nov). Necesitan a Andres.
+- **Monitoreo de ChatbotRAG staging** (propuesta `propuestas/chatbotrag/2026-11-monitoreo-sin-depender-de-github.md`): ejecutado el 20-nov (PR 107 y 110); semana de observación hasta el 27-nov y prueba de silencio pendientes.
+- **Artefacto «Evaluación FinOps del ecosistema»:** actualizado el 25-nov (medidas, frentes, alertas, pagos, GitHub, y secciones nuevas de gasto por negocio, pagos próximos y presupuestos).
 
 ## Punto de retorno (leer primero al abrir una sesión)
 
