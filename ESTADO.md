@@ -2,6 +2,10 @@
 
 **Última actualización:** 2026-10-11 (relevo de sesión)
 
+## Hallazgos del 14-oct (leer antes de retomar; escritos por excepción expresa de Andres desde la sesión «laughing-bhaskara»)
+
+El 14-oct el plan Max se agotó y entraron los créditos (~50 USD en menos de una hora). Medición de solo contadores de tokens (autorizada por Andres; resuelve la decisión 4 de la auditoría del 10-oct): `mediciones/claude/2026-10-14-consumo-de-tokens.md`. Conclusiones: el plan rinde ~30× los créditos por dólar; el gasto es contexto largo (~300.000 tokens por llamada), no el modelo; las sesiones más caras fueron SeguroLoTengo «v5-analysis», NovuChat «rearquitectura» y «cartera de clientes». Recomendaciones y replanteo post-viernes: `propuestas/transversal/2026-10-14-hallazgos-de-tokens-y-replanteo-post-viernes.md`. **Tareas pausadas el 14-oct** (reactivar el viernes 16-oct después de las 04:00 hora local): `finops-serie-cuota-diaria` y `app-check-hipatia`; la serie diaria tiene un hueco del 14 al 16. Tope mensual de créditos subido a 120 USD; recarga automática apagada.
+
 ## Punto de retorno (leer primero al abrir una sesión)
 
 **Contexto:** Andres consiguió créditos de Claude con la condición de consumir el equivalente a una semana en 40 horas (ventana iniciada ~2026-09-30 19:00 UTC; plan Max, cuota semanal en 4 % al iniciar; ver `mediciones/claude/2026-09-linea-base.md` §3 y §6). **Prioridad:** NovuChat, SeguroLoTengo, SeguridadGeneral, WhatsApp-Modular, Claude-Proyectos y PRETSO. Esta sesión corre en Sonnet 5.5.
