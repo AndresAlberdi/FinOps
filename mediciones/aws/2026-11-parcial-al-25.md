@@ -22,3 +22,8 @@ Lectura: Cost Explorer y Budgets con el perfil de solo lectura `finops-lectura`,
 - **Consecuencia:** Amplify ya no es una palanca de ahorro relevante (quedan 3,55 de compilaciones). Casi todo el gasto es WAF, control protegido (`docs/03` §1.4): no se propone apagarlo. Lo analizable es su **configuración** (reglas y volumen de solicitudes) con la propuesta de control de costo del WAF ya escrita, sin quitar protección. Sin esto, el presupuesto de 50 no es alcanzable: el gasto mensual realista es ~90.
 - **Sin ahorro medido todavía** (invariante 8): ninguna propuesta de AWS está ejecutada.
 - **No leído:** la consola de pagos de AWS (sesión caducada y exige credenciales de Andres), por lo que el estado de pago de la factura de noviembre (se emite a inicios de diciembre) no está verificado.
+
+## Corrección y cierre de noviembre (lectura del 2026-12-01)
+- **Corrección de rótulo:** las cifras de arriba (71,57 al 25-nov) son el total de **las dos cuentas** de la organización, no solo de la demo.
+- **Noviembre completo (estimado, Cost Explorer, costo no mezclado):** cuenta de producción 60,07 + cuenta de pruebas/demo 34,54 = **94,61 USD**. Principales: WAF 42,06; Amplify 38,92 (incluye su WAF propio); Transfer Family 4,44; KMS 4,18; CloudWatch 2,45; Secrets Manager 2,07. Supera la proyección de 88,5–89,5.
+- Estado de pago de la factura de noviembre: no verificado (se emite a inicios de diciembre).
