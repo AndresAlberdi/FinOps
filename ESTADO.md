@@ -4,7 +4,7 @@
 
 ## Cierre de noviembre (2026-12-05, leer primero)
 
-- AWS 94,72; Google bruto 39,85 / neto 1,95; GitHub neto 0; Claude 200. Meta y OCI pendientes de WhatsApp-Modular. Detalle: `mediciones/2026-11-cierre.md`.
+- AWS 94,72; Google bruto 39,85 / neto 1,95; GitHub neto 0; Claude 200; Meta ≈0,93 estimado y parcial; OCI: bucket 20,96 GB, costo no leído. Detalle: `mediciones/2026-11-cierre.md`.
 - Pago de la factura AWS de noviembre: lo hace Interseguros (avisado el 04-dic); sin verificar.
 - Diciembre: AWS bajó de ≈5,3 a ≈3,05 al día tras cambiar la frecuencia de la tarea del SFTP (estimado, confirmar).
 
