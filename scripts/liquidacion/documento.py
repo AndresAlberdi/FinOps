@@ -52,6 +52,25 @@ def pagina(cuerpo):
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (CSS, cuerpo)
 
 
+def exigir(condicion, mensaje):
+    if not condicion: sys.exit('%s: no se entrega.' % mensaje)
+
+
+def leer_cubierto(ruta, hasta, nombre):
+    """Filas de una entrada por día; cada una declara en 'corte' hasta qué fecha se relevó."""
+    filas = list(csv.DictReader(open(ruta)))
+    exigir(filas, '%s está vacío' % nombre)
+    exigir(all((r.get('corte') or '') >= hasta for r in filas), '%s no declara cobertura hasta %s (columna corte)' % (nombre, hasta))
+    return filas
+
+
+def meses_entre(ini, fin):
+    y, m = int(ini[:4]), int(ini[5:7])
+    while '%04d-%02d' % (y, m) <= fin:
+        yield '%04d-%02d' % (y, m)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     for x in ('base', 'horas', 'reuniones', 'gastos', 'hasta', 'salida', 'cambios', 'csv'):
@@ -64,9 +83,9 @@ def main():
     a.factor, a.tarifa, a.adelanto = K['factor'], K['tarifa'], K['adelanto']
     base = {r['fecha']: [float(r[k]) for k in ('core_slt', 'chatbotrag_fnc_wa_bio', 'seguridad_control_otras', 'reuniones_coordinacion')]
             for r in csv.DictReader(open(a.base))}
-    horas = {r['fecha']: [float(r[k]) for k in ('core', 'chatbotrag', 'seguridad')] for r in csv.DictReader(open(a.horas))}
+    horas = {r['fecha']: [float(r[k]) for k in ('core', 'chatbotrag', 'seguridad')] for r in leer_cubierto(a.horas, a.hasta, '--horas')}
     reu = {}
-    for r in csv.DictReader(open(a.reuniones)):
+    for r in leer_cubierto(a.reuniones, a.hasta, '--reuniones'):
         crudo = float(r['calendar_h']) + 0.75 * (int(r['meet_sin_cita_sesiones']) + int(r['teams_sin_cita_sesiones']))
         reu[r['fecha']] = reu.get(r['fecha'], 0) + crudo * a.factor
     dias = {}
@@ -85,19 +104,21 @@ def main():
     gm = collections.defaultdict(float); gp = collections.defaultdict(float)
     for r in csv.DictReader(open(a.gastos)):
         gm[r['mes']] += float(r['monto_atribuido']); gp[r['proveedor']] += float(r['monto_atribuido'])
+    faltan = [m for m in meses_entre(min(base)[:7], a.hasta[:7]) if m not in gm]
+    exigir(not faltan, '--gastos no tiene los meses %s' % ', '.join(faltan))
     gastos = round(sum(gm.values()), 2)
     montos = [round(x * a.tarifa, 2) for x in tot]
     trabajo = round(sum(montos), 2)
     invertido = round(trabajo + gastos, 2); saldo = round(invertido - a.adelanto, 2); liquido = round(a.adelanto - gastos, 2)
     # controles
-    assert abs(sum(sum(x) for x in mes.values()) - th) < 0.02, 'los meses no cuadran'
-    assert abs(trabajo - th * a.tarifa) < 0.5, 'la valorización no cuadra'
-    assert len(dias) == len(set(dias)), 'fechas duplicadas'
+    exigir(abs(sum(sum(x) for x in mes.values()) - th) < 0.02, 'Los meses no cuadran')
+    exigir(abs(trabajo - th * a.tarifa) < 0.5, 'La valorización no cuadra')
 
+    desde = dt.date.fromisoformat(K['inicio'])
     h = dt.date.fromisoformat(a.hasta); hs = h.strftime('%d/%m/%Y')
     d = ['<h1>%s</h1>' % html.escape(K['titulo']),
-         '<div class="sub">Período: 07/08/2026 al %s (%d jornadas) | %s</div>' % (hs, len(dias), html.escape(K['pie_subtitulo'])),
-         '<h2>1. CUADRO RESUMEN EJECUTIVO — INVERSIÓN DE TRABAJO, GASTOS Y SALDO PENDIENTE</h2>']
+         '<div class="sub">Período: %s al %s (%d jornadas) | %s</div>' % (desde.strftime('%d/%m/%Y'), hs, len(dias), html.escape(K['pie_subtitulo'])),
+         '<h2>%s</h2>' % html.escape(K['seccion_resumen'])]
     t5 = ['', '', 'n', 'n', 'n']
     rub = K['rubros']
     f1 = [fila([r, al, n(tot[i]), usd(a.tarifa), usd(montos[i])], tipos=t5) for i, (r, al) in enumerate(rub)]
@@ -108,24 +129,24 @@ def main():
            fila(['(=) SALDO TOTAL PENDIENTE A LIQUIDAR', 'Trabajo devengado + gastos externos menos adelanto recibido', '-', '-', usd(saldo)], 'p', t5),
            fila(['INGRESO LÍQUIDO REAL (Adelanto - Gastos)', '%s recibidos menos %s de gastos (= USD %s/h)' % (usd(a.adelanto), usd(gastos), n(liquido / th)), n(th), 'USD ' + n(liquido / th), usd(liquido)], 'g', t5)]
     d.append(tabla(['Rubro / Categoría de Trabajo', 'Alcance Principal Ejecutado', 'Horas Invertidas', 'Tarifa / Hora', 'Monto Total (USD)'], f1))
-    cab = ['SeguroLoTengo (h)', 'ChatbotRAG, FNC, WA, Bio (h)', 'Seguridad, Control, Otras (h)', 'Reuniones y Coord. (h)']
+    cab = K['columnas_mes']
     t6 = ['', 'n', 'n', 'n', 'n', 'n']
     f2 = []
     for k, v in mes.items():
-        ini = '07/08' if k == '08' else '01/' + k
+        ini = desde.strftime('%d/%m') if k == desde.strftime('%m') else '01/' + k
         fin = hs[:5] if k == a.hasta[5:7] else {'08': '31/08', '09': '30/09', '10': '31/10', '11': '30/11'}[k]
         f2.append(fila(['%s 2026 (%s al %s)' % (MESES[k], ini, fin)] + [n(x) for x in v] + [n(sum(v))], tipos=t6))
     f2.append(fila(['TOTAL HORAS ACUMULADAS'] + [n(x) for x in tot] + [n(th)], 's', t6))
     f2.append(fila(['VALORIZACIÓN TOTAL (a %s / h)' % usd(a.tarifa)] + [usd(x) for x in montos] + [usd(trabajo)], 's', t6))
     d += ['<h2>2. RESUMEN MENSUAL DE HORAS Y VALORIZACIÓN (AGOSTO A %s 2026)</h2>' % MESES[a.hasta[5:7]].upper(),
           tabla(['Mes / Período'] + cab + ['Total Horas Mes'], f2),
-          '<h2>3. DETALLE DIARIO DE HORAS TRABAJADAS Y REUNIONES (SESIONES CLAUDE Y CALENDARIO)</h2>']
+          '<h2>%s</h2>' % html.escape(K['seccion_diario'])]
     t7 = ['c', 'n', 'n', 'n', 'n', 'n']
     f3 = [fila([f] + [n(x) for x in v] + [n(sum(v))], tipos=t7) for f, v in dias.items()]
     f3 += [fila(['Total Horas'] + [n(x) for x in tot] + [n(th)], 's', t6),
            fila(['Precio p/hora (USD)'] + [usd(a.tarifa)] * 5, tipos=t6),
            fila(['Total Trabajo (USD)'] + [usd(x) for x in montos] + [usd(trabajo)], 's', t6)]
-    d.append(tabla(['Fecha', 'SeguroLoTengo', 'ChatbotRAG, FNC, WhatsApp, Bio', 'Seguridad, Control, Otras', 'Reuniones y Coordinación', 'TOTAL Horas / Día'], f3, 'dia'))
+    d.append(tabla(K['columnas_dia'], f3, 'dia'))
     t3 = ['', '', 'n']
     d.append(tabla(['Concepto', 'Detalle', 'USD'], [
         fila(['(+) Servicios Externos', '%s (Ago a %s 2026)' % (K['gastos_final'], MESES[a.hasta[5:7]][:3]), usd(gastos)], tipos=t3),
@@ -133,12 +154,6 @@ def main():
         fila(['(=) Neto Líquido Percibido', 'Adelanto recibido (%s) menos gastos externos pagados (%s)' % (usd(a.adelanto), usd(gastos)), usd(liquido)], 'g', t3),
         fila(['(=) SALDO TOTAL PENDIENTE A LIQUIDAR', 'Total Trabajo (%s) + Gastos (%s) - Adelanto (%s)' % (usd(trabajo), usd(gastos), usd(a.adelanto)), usd(saldo)], 'p', t3)]))
     d.append('<div class="nota">%s</div>' % html.escape(K['nota']))
-    open(a.salida, 'w').write(pagina(''.join(d)))
-
-    with open(a.csv, 'w') as fh:
-        fh.write('fecha,seguro_lo_tengo,chatbotrag_fnc_wa_bio,seguridad_control_otras,reuniones_coordinacion,total_dia\n')
-        for f, v in dias.items(): fh.write('%s,%.2f,%.2f,%.2f,%.2f,%.2f\n' % (f, *v, sum(v)))
-
     # qué cambió frente al documento base
     bt = [sum(v[i] for v in base.values()) for i in range(4)]; bh = sum(bt)
     bg = K['enviado_gastos']; btr = round(bh * a.tarifa, 2); bs = round(btr + bg - a.adelanto, 2)
@@ -148,7 +163,7 @@ def main():
     reajuste = w(dias, ini, hb) - w(base, ini, hb); nuevos = w(dias, '2026-11-11', a.hasta)
     reun_n = sum(v[3] for f, v in dias.items() if f > a.historico_hasta_reuniones)
     resto = th - bh - reajuste - nuevos - reun_n
-    assert abs(resto) < 0.05, 'quedan horas sin explicar: %.2f' % resto
+    exigir(abs(resto) < 0.05, 'Quedan horas sin explicar: %.2f' % resto)
     t4 = ['', 'n', 'n', 'n']
     r1 = [fila([c, x, y, z], tipos=t4) for c, x, y, z in [
         ('Horas totales', n(bh), n(th), n(th - bh)),
@@ -163,12 +178,17 @@ def main():
           fila(['Gastos: regla de Claude de octubre (porcentaje de PR en lugar de 100 %)', '-', usd(gm['2026-10'] - K['enviado_gastos_oct'])], tipos=t2),
           fila(['Gastos de noviembre agregados', '-', usd(gm['2026-11'])], tipos=t2)]
     ctrl = trabajo - btr + (gm['2026-10'] - K['enviado_gastos_oct']) + gm['2026-11'] - (saldo - bs)
-    assert abs(ctrl) < 0.5, 'el cambio de saldo no se explica: %.2f' % ctrl
+    exigir(abs(ctrl) < 0.5, 'El cambio de saldo no se explica: %.2f' % ctrl)
     c = ['<h1>QUÉ CAMBIÓ — liquidación al %s frente a la enviada (corte %s)</h1>' % (hs, dt.date.fromisoformat(hb).strftime('%d/%m/%Y')),
          '<div class="sub">Documento de control interno.</div>', tabla(['Concepto', 'Enviada', 'Nueva', 'Diferencia'], r1),
          '<h2>De dónde sale la diferencia</h2>', tabla(['Causa', 'Horas', 'USD'], r2),
          '<h2>Gastos externos atribuidos, por proveedor</h2>', tabla(['Proveedor', 'USD'], [fila([k, usd(v)], tipos=['', 'n']) for k, v in sorted(gp.items())]),
          '<h2>Por confirmar antes de enviar</h2><ul>%s</ul>' % ''.join('<li>%s</li>' % html.escape(x) for x in K['pendientes'])]
+    open(a.salida, 'w').write(pagina(''.join(d)))
+
+    with open(a.csv, 'w') as fh:
+        fh.write('fecha,seguro_lo_tengo,chatbotrag_fnc_wa_bio,seguridad_control_otras,reuniones_coordinacion,total_dia\n')
+        for f, v in dias.items(): fh.write('%s,%.2f,%.2f,%.2f,%.2f,%.2f\n' % (f, *v, sum(v)))
     open(a.cambios, 'w').write(pagina(''.join(c)))
     print('jornadas %d | horas %.2f (%s) | trabajo %.2f | gastos %.2f | saldo %.2f | enviado %.2f' % (len(dias), th, ' / '.join('%.2f' % x for x in tot), trabajo, gastos, saldo, bs))
     print('causas: nuevos %.2f h, reajuste %.2f h, reuniones %.2f h' % (nuevos, reajuste, reun_n))

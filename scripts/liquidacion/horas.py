@@ -15,7 +15,7 @@ Rubros del documento:
   chatbotrag  = ChatbotRAG/FNC/Onboarding + WAM
   seguridad   = FinOps + Seguridad + Otras
 
-Uso: horas.py --hasta 2026-11-10 --shares datos/liquidacion/pr-share.json --salida datos/liquidacion/horas.csv
+Uso: horas.py --desde AAAA-MM-DD --hasta 2026-11-10 --shares datos/liquidacion/pr-share.json --salida datos/liquidacion/horas.csv
 """
 import argparse, collections, datetime as dt, glob, hashlib, json, os, re, sys
 
@@ -72,7 +72,7 @@ def cargar_eventos():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--hasta', required=True, help='último día incluido, AAAA-MM-DD (hora de Bolivia)')
-    ap.add_argument('--desde', default='2026-08-07')
+    ap.add_argument('--desde', required=True, help='primer día incluido, AAAA-MM-DD')
     ap.add_argument('--shares', required=True, help='JSON {"AAAA-MM": fracción}; ver pr_share.py')
     ap.add_argument('--gap', type=int, default=30)
     ap.add_argument('--salida', required=True)
@@ -95,11 +95,11 @@ def main():
         res[dia][RUBRO[cl]] += mins * p / 60
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     with open(a.salida, 'w') as fh:
-        fh.write('fecha,core,chatbotrag,seguridad,total_trabajo,total_sesiones_sin_reparto\n')
+        fh.write('fecha,core,chatbotrag,seguridad,total_trabajo,total_sesiones_sin_reparto,corte\n')
         tot = collections.defaultdict(float)
         for dia in sorted(res):
             r = res[dia]; t = r['core'] + r['chatbotrag'] + r['seguridad']
-            fh.write('%s,%.4f,%.4f,%.4f,%.4f,%.4f\n' % (dia, r['core'], r['chatbotrag'], r['seguridad'], t, r['total_sesiones']))
+            fh.write('%s,%.4f,%.4f,%.4f,%.4f,%.4f,%s\n' % (dia, r['core'], r['chatbotrag'], r['seguridad'], t, r['total_sesiones'], hasta))
             for k in ('core', 'chatbotrag', 'seguridad'): tot[k] += r[k]
     print('días con trabajo %d, hasta %s' % (len(res), a.hasta))
     print('core %.2f  chatbotrag %.2f  seguridad %.2f  TOTAL %.2f' % (tot['core'], tot['chatbotrag'], tot['seguridad'], sum(tot.values())))

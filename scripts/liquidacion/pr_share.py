@@ -4,7 +4,7 @@
 Solo lectura (gh repo list / gh pr list) sobre las dos cuentas de GitHub de Andres.
 Hora de Bolivia. El grupo SLT se lee de un archivo local.
 
-Uso: pr_share.py --grupo datos/liquidacion/grupo-repos.json --hasta 2026-11-10 --salida datos/liquidacion/pr-share.json
+Uso: pr_share.py --desde AAAA-MM-DD --grupo datos/liquidacion/grupo-repos.json --hasta 2026-11-10 --salida datos/liquidacion/pr-share.json
 Salida: {"AAAA-MM": fracción}, más "_detalle" con numerador y denominador.
 """
 import argparse, collections, datetime as dt, json, os, subprocess, sys, time
@@ -27,7 +27,7 @@ def gh(args, config):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--desde', default='2026-08-01')
+    ap.add_argument('--desde', required=True)
     ap.add_argument('--hasta', required=True)
     ap.add_argument('--salida', required=True)
     ap.add_argument('--congeladas', help='JSON con meses cerrados que no se recalculan (los repositorios cambian y el total de PR se mueve)')
