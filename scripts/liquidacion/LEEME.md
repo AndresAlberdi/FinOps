@@ -1,6 +1,6 @@
 # Liquidación de horas y gastos (generador)
 
-Arma, con fecha de corte, una liquidación de horas trabajadas y gastos externos de un proyecto. Solo lectura. Entradas, textos del cliente, montos y salidas van en `datos/liquidacion/` (ignorado por git); aquí no se guarda ninguna cifra ni nombre de cliente.
+Arma, con fecha de corte, una liquidación de horas trabajadas y gastos externos de un proyecto. Solo lectura. Entradas, textos del cliente, montos y salidas van en `datos/liquidacion/` (ignorado por git); aquí no se guarda ninguna cifra ni nombre de cliente. Los scripts solo escriben dentro de `datos/` del repositorio (`salidas.py`); las entregas se copian aparte.
 
 | Script | Qué hace |
 |---|---|

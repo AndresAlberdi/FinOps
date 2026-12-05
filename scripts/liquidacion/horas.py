@@ -29,6 +29,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from salidas import escribir_en_datos
+
 ROOT = os.path.expanduser("~/.claude/projects")
 TZ = dt.timezone(dt.timedelta(hours=-4))
 MARGEN = 5
@@ -152,28 +155,20 @@ def main():
             )
         res[dia]["total_sesiones"] += mins / 60
         res[dia][RUBRO[cl]] += mins * p / 60
-    os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
-    with open(a.salida, "w") as fh:
-        fh.write(
-            "fecha,core,chatbotrag,seguridad,total_trabajo,total_sesiones_sin_reparto,corte\n"
+    lineas = [
+        "fecha,core,chatbotrag,seguridad,total_trabajo,total_sesiones_sin_reparto,corte"
+    ]
+    tot = collections.defaultdict(float)
+    for dia in sorted(res):
+        r = res[dia]
+        t = r["core"] + r["chatbotrag"] + r["seguridad"]
+        lineas.append(
+            f"{dia},{r['core']:.4f},{r['chatbotrag']:.4f},{r['seguridad']:.4f},"
+            f"{t:.4f},{r['total_sesiones']:.4f},{hasta}"
         )
-        tot = collections.defaultdict(float)
-        for dia in sorted(res):
-            r = res[dia]
-            t = r["core"] + r["chatbotrag"] + r["seguridad"]
-            fh.write(
-                "{},{:.4f},{:.4f},{:.4f},{:.4f},{:.4f},{}\n".format(
-                    dia,
-                    r["core"],
-                    r["chatbotrag"],
-                    r["seguridad"],
-                    t,
-                    r["total_sesiones"],
-                    hasta,
-                )
-            )
-            for k in ("core", "chatbotrag", "seguridad"):
-                tot[k] += r[k]
+        for k in ("core", "chatbotrag", "seguridad"):
+            tot[k] += r[k]
+    escribir_en_datos(a.salida, "\n".join(lineas) + "\n")
     print(f"días con trabajo {len(res)}, hasta {a.hasta}")
     print(
         "core {:.2f}  chatbotrag {:.2f}  seguridad {:.2f}  TOTAL {:.2f}".format(

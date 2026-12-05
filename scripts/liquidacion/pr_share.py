@@ -18,6 +18,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from salidas import escribir_en_datos
+
 TZ = dt.timezone(dt.timedelta(hours=-4))
 # Dos configuraciones de gh: la de la sesión y la de la segunda cuenta.
 CONFIGS = [None, os.path.expanduser("~/.config/gh-pro")]
@@ -142,8 +145,7 @@ def main():
         for m, v in json.loads(Path(a.congeladas).read_text(encoding="utf-8")).items():
             out[m] = v
     out["_detalle"] = {m: f"{v[0]}/{v[1]}" for m, v in sorted(cuenta.items())}
-    os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
-    Path(a.salida).write_text(json.dumps(out, indent=1), encoding="utf-8")
+    escribir_en_datos(a.salida, json.dumps(out, indent=1))
     print(out["_detalle"])
 
 

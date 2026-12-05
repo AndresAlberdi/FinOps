@@ -19,6 +19,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from salidas import escribir_en_datos, ruta_en_datos
+
 MESES = {
     "08": "Agosto",
     "09": "Septiembre",
@@ -439,15 +442,17 @@ def main():
             "".join(f"<li>{html.escape(x)}</li>" for x in K["pendientes"])
         ),
     ]
-    Path(a.salida).write_text(pagina("".join(d)), encoding="utf-8")
+    for destino in (a.salida, a.csv, a.cambios):
+        ruta_en_datos(destino)  # las tres rutas se validan antes de escribir la primera
+    escribir_en_datos(a.salida, pagina("".join(d)))
 
-    with open(a.csv, "w") as fh:
-        fh.write(
-            "fecha,seguro_lo_tengo,chatbotrag_fnc_wa_bio,seguridad_control_otras,reuniones_coordinacion,total_dia\n"
-        )
-        for f, v in dias.items():
-            fh.write("{},{:.2f},{:.2f},{:.2f},{:.2f},{:.2f}\n".format(f, *v, sum(v)))
-    Path(a.cambios).write_text(pagina("".join(c)), encoding="utf-8")
+    lineas = [
+        "fecha,seguro_lo_tengo,chatbotrag_fnc_wa_bio,seguridad_control_otras,reuniones_coordinacion,total_dia"
+    ]
+    for f, v in dias.items():
+        lineas.append("{},{:.2f},{:.2f},{:.2f},{:.2f},{:.2f}".format(f, *v, sum(v)))
+    escribir_en_datos(a.csv, "\n".join(lineas) + "\n")
+    escribir_en_datos(a.cambios, pagina("".join(c)))
     detalle = " / ".join(f"{x:.2f}" for x in tot)
     print(
         f"jornadas {len(dias)} | horas {th:.2f} ({detalle}) | trabajo {trabajo:.2f} | "

@@ -14,9 +14,11 @@ import argparse
 import collections
 import csv
 import json
-import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from salidas import escribir_en_datos
 
 
 def main():
@@ -84,12 +86,11 @@ def main():
         )
         tot[r["proveedor"]] += v
         por_mes[r["mes"]] += v
-    os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
-    with open(a.salida, "w") as fh:
-        fh.write(
-            "mes,proveedor,concepto,monto_facturado,fraccion,monto_atribuido,tratamiento,fuente,fecha_fuente\n"
-        )
-        fh.writelines(",".join(str(c) for c in x) + "\n" for x in filas)
+    lineas = [
+        "mes,proveedor,concepto,monto_facturado,fraccion,monto_atribuido,tratamiento,fuente,fecha_fuente"
+    ]
+    lineas += [",".join(str(c) for c in x) for x in filas]
+    escribir_en_datos(a.salida, "\n".join(lineas) + "\n")
     print("por mes:", {k: round(v, 2) for k, v in sorted(por_mes.items())})
     print("por proveedor:", {k: round(v, 2) for k, v in sorted(tot.items())})
     print(f"TOTAL {sum(tot.values()):.2f}")
