@@ -2,6 +2,12 @@
 
 **Última actualización:** 2026-11-25 (cierre parcial de noviembre); el resto de este archivo es del relevo del 2026-10-16.
 
+## Cierre de noviembre (2026-12-05, leer primero)
+
+- AWS 94,72; Google bruto 39,85 / neto 1,95; GitHub neto 0; Claude 200. Meta y OCI pendientes de WhatsApp-Modular. Detalle: `mediciones/2026-11-cierre.md`.
+- Pago de la factura AWS de noviembre: lo hace Interseguros (avisado el 04-dic); sin verificar.
+- Diciembre: AWS bajó de ≈5,3 a ≈3,05 al día tras cambiar la frecuencia de la tarea del SFTP (estimado, confirmar).
+
 ## Cierre parcial al 2026-11-25 (leer primero)
 
 - **AWS (demo …8663):** octubre completo **61,07 USD, pagado el 15-nov**; noviembre 1–25 **71,57**, proyección 88,5–89,5 (estimación). Presupuesto mensual de 50 **superado** (73,62 gastado); firewall 23,89 de 30; identidad intacto. **El WAF suma 57,58 de los 71,57 (80 %)**: AWS WAF 33,58 más 24,00 del WAF propio de Amplify; las compilaciones de Amplify ya bajaron de 18,28 (oct) a 3,55 (nov), así que no queda palanca de ahorro sin tocar un control protegido. Pendiente de Andres: subir el presupuesto (propuesta ~100) o bajar gasto; lo ejecuta la sesión de SeguroLoTengo. Medición: `mediciones/aws/2026-11-parcial-al-25.md`.
