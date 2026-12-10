@@ -112,7 +112,7 @@ def cargar_eventos():
                 when = dt.datetime.fromisoformat(ts)
             except (TypeError, ValueError):
                 continue
-            k = o.get("uuid") or hashlib.md5((ts + t[:80]).encode()).hexdigest()
+            k = o.get("uuid") or hashlib.sha256((ts + t[:80]).encode()).hexdigest()
             if k not in eventos:
                 eventos[k] = (when, cl)
     return sorted(eventos.values(), key=lambda e: e[0])
