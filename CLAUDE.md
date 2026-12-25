@@ -29,7 +29,7 @@ Lea por ruta cuando la tarea lo requiera: `docs/00-alcance-y-principios.md` (qu�
 
 - `scripts/`: `bash -n` o `ruff check` según el lenguaje; ningún script escribe fuera de `datos/` ni usa verbos de modificación (`create`, `update`, `delete`, `put`, `apply`). Lo comprueba `tests/test_invariantes.py`: `python3 -m pytest` en verde.
 - `git status` sin nada dentro de `datos/`; `./security-local.sh` sin hallazgos CRITICAL ni HIGH (el estándar está aplicado, stack `solo-ci`).
-- Vencimientos: todo servicio, credencial, certificado, saldo o excepción nuevos agrega o actualiza su fila en `/home/andres-alberdi/SeguridadGeneral/05-vencimientos/registro.yml` (solo nombres, nunca valores de secretos) antes de dar algo por «listo».
+- Vencimientos: todo servicio, credencial, certificado, saldo o excepción nuevos requiere su fila, nueva o actualizada, en el registro `/home/andres-alberdi/SeguridadGeneral/05-vencimientos/registro.yml`; la sesión principal la envía a Seguridad General, dueña del registro, que la consolida (solo nombres, nunca valores de secretos). Sin fila no hay «listo».
 - Idioma: español formal (sin voseo). Conventional Commits.
 
 ## Delegación entre agentes y costo
