@@ -3,6 +3,7 @@
 | Versión | Fecha | Estado |
 |---|---|---|
 | 0.2 | 2026-09-30 | Registro de servicios completado desde las fuentes de SeguridadGeneral y Claude-Proyectos; costos pendientes de acceso |
+| 0.3 | 2027-01-01 | Se agregan dos proyectos de staging de un proyecto interno (§2). El resto de la tabla sigue con fecha 2026-09-30 |
 
 Este documento dice **de dónde sale el dato de costo** de cada servicio y con qué identidad se lee. Las cuentas y proyectos concretos no se repiten aquí: viven en el inventario de SeguridadGeneral y se citan por su nombre corto. Identificadores, solo por últimos dígitos.
 
@@ -35,10 +36,11 @@ Este documento dice **de dónde sale el dato de costo** de cada servicio y con q
 |---|---|---|---|---|---|---|
 | Plan de suscripción Claude (Max desde 2026-09-30; Pro el 29/09) | Anthropic | Todos (Claude Code en ~20 carpetas, 7 sesiones principales en paralelo) | Suscripción + créditos | Andres | En % de cuota, no en USD: `mediciones/claude/2026-09-linea-base.md` | `get_usage` (**activa**) |
 | API / Console de Anthropic | Anthropic | (verificar si alguno usa clave de API) | Consumo | (verificar) | Pendiente | Console → Usage (pendiente de acceso) |
-| Gemini (Flash-Lite 3.5 en los asistentes) | Google | NovuChat, ChatBotRAG y otros (verificar); SeguridadGeneral registra **tres claves de Gemini facturables** halladas sin restringir en 2026-08-30 | Consumo por token | NovuChat | Pendiente. NovuChat ya tiene su propio análisis de costos fijos y variables de Gemini (no leído aquí) | Export de facturación de la cuenta B; métricas por clave (pendiente) |
+| Gemini (Flash-Lite 3.5 en los asistentes) | Google | NovuChat, ChatBotRAG y otros (verificar); la restricción de claves la lleva SeguridadGeneral | Consumo por token | NovuChat | Pendiente. NovuChat ya tiene su propio análisis de costos fijos y variables de Gemini (no leído aquí) | Export de facturación de la cuenta B; métricas por clave (pendiente) |
 | Google Cloud / Firebase — cuenta A | Google | 14 proyectos: encuentrame.bo, PuntosNB (prod y staging), PRETSO, landings (hipatia, kepler, aab1), demob/snack-laestacion, ManejoQRSimple y otros | Consumo | Andres / cada proyecto | Pendiente | Export a BigQuery de la facturación (pendiente de acceso) |
 | Google Cloud / Firebase — cuenta B | Google | NovuChat (admin dev y prod) | Consumo | NovuChat | Pendiente | Ídem |
 | Google Cloud / Firebase — cuenta C | Google | 7 proyectos (incluye cuatro con nombre autogenerado que nadie revisa) | Consumo | (verificar) | Pendiente | Ídem |
+| Google Cloud — proyecto interno, staging | Google | Dos proyectos; sin producción | Consumo | Su sesión dueña | Presupuesto propio; pendiente de medir | Pendiente de exportación de facturación |
 | AWS | Amazon | SeguroLoTengoDemo (despliegue en Amplify, verificar); firma F2 (verificar) | Consumo | segurolotengo-demo | Pendiente | Cost Explorer (pendiente de acceso) |
 | OCI — VM de n8n | Oracle | n8n autoalojado; WhatsApp-Modular (fase 0 en VM, verificar si comparte máquina) | Consumo | n8n-oci | Pendiente | Usage API (pendiente de acceso) |
 | n8n (ejecuciones) | n8n (autoalojado) | NovuChat (flujos de los clientes) | Sin licencia; costo = VM + APIs que llama | NovuChat | Pendiente | API de n8n, lectura (pendiente) |
@@ -51,6 +53,6 @@ Este documento dice **de dónde sale el dato de costo** de cada servicio y con q
 Vienen de SeguridadGeneral y su decisión de borrado es de esa sesión, no de esta.
 
 1. **Nueve recursos marcados «a borrar»** en GCP (DemoA, versiones descartadas de PRETSO, `pagosqrtrabajito`, `etf-investimento-sim`, `kepler-stem`, `snak-laestacion` y «My First Project»): dejan de facturar solo si tenían facturación asociada. No se sabe cuánto; hay que leer el export. Borrar exige confirmar con el dueño y respaldo previo (`docs/03` §2).
-2. **Tres claves de Gemini sin restringir**: además de un riesgo de seguridad, una clave filtrada es gasto directo. La restricción la decide SeguridadGeneral.
+2. **Claves de Gemini**: una clave filtrada es gasto directo. La restricción la lleva SeguridadGeneral.
 3. **Cuatro proyectos de GCP con nombre autogenerado** creados por consolas: candidatos a proyecto huérfano.
 4. **Este repositorio figura como `FinOpsEcosistema`** en el inventario de SeguridadGeneral (fila de la cuenta general); el repositorio real se llama `FinOps`. Corrección para esa sesión.

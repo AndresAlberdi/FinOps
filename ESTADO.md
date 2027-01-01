@@ -1,6 +1,29 @@
 # ESTADO — FinOps-Ecosistema
 
-**Última actualización:** 2026-10-16 (relevo de sesión de FinOps)
+**Última actualización:** 2027-01-01.
+
+## 2027-01-01 (leer primero)
+
+- Cierre de diciembre **parcial**: `mediciones/2026-12-cierre.md`. Faltan AWS (sesión de lectura no vigente), Claude y OCI.
+- Se borró de GitHub la rama de cierre de noviembre, que publicaba detalle de pagos y de terceros; se rehízo solo con agregados.
+- Propuestas de monitoreo de claves de IA e identidades de lectura: revisadas, con condiciones por aplicar; el bloque de Meta está rechazado tal como está. Aquí solo el resumen, el detalle en `datos/`.
+- Pendientes: renovar la sesión de AWS (titular); recargas automáticas de IA (Andres las revisará después); botones de la sonda (los pide NovuChat); exportar las facturaciones de Google que faltan.
+
+## Cierre de noviembre (2026-12-05, leer primero)
+
+- AWS 94,72; Google bruto 39,85 / neto 1,95; GitHub neto 0; Claude 200; Meta ≈0,93 estimado y parcial; OCI: bucket 20,96 GB, costo no leído. Detalle: `mediciones/2026-11-cierre.md`.
+- Factura AWS de noviembre (94,72): pagada el 13-dic. Diciembre al 13: 42,89 estimado (producción 30,08, demo 12,81), previsión ≈101; el presupuesto de 50 cubre las dos cuentas.
+- Diciembre: AWS bajó de ≈5,3 a ≈3,05 al día tras cambiar la frecuencia de la tarea del SFTP (estimado, confirmar).
+
+## Cierre parcial al 2026-11-25 (leer primero)
+
+- **AWS (demo …8663):** octubre completo **61,07 USD, pagado el 15-nov**; noviembre 1–25 **71,57**, proyección 88,5–89,5 (estimación). Presupuesto mensual de 50 **superado** (73,62 gastado); firewall 23,89 de 30; identidad intacto. **El WAF suma 57,58 de los 71,57 (80 %)**: AWS WAF 33,58 más 24,00 del WAF propio de Amplify; las compilaciones de Amplify ya bajaron de 18,28 (oct) a 3,55 (nov), así que no queda palanca de ahorro sin tocar un control protegido. Pendiente de Andres: subir el presupuesto (propuesta ~100) o bajar gasto; lo ejecuta la sesión de SeguroLoTengo. Medición: `mediciones/aws/2026-11-parcial-al-25.md`.
+- **Google:** octubre bruto 35,45 / neto 1,67; noviembre 1–25 bruto 34,09 / neto 1,70. La cuenta C consume un crédito de prueba (10,75 en noviembre; saldo por verificar por Andres); pico de Vertex AI en `rag-generico` del 3 al 9-nov (9,12). Identidad dedicada de lectura pendiente. `mediciones/gcp/2026-11-parcial-al-25.md`.
+- **Claude:** cobro del 15-nov (200 USD) **pagado**; renueva el 15-dic; octubre 313,37 (200 + uso adicional 113,37). Cuota semanal 73 % (Fable 21 %), reinicia el 27-nov 07:59 UTC.
+- **GitHub (segurolotengopy):** Actions de noviembre bruto ≈509, descuentos ≈509, neto 0; octubre neto 23,53 (por verificar cuánto se cobró con el tope de 10). Pro 4 USD/mes.
+- **Sin medir:** OCI y Meta. Necesitan a Andres.
+- **Monitoreo de ChatbotRAG staging** (propuesta `propuestas/chatbotrag/2026-11-monitoreo-sin-depender-de-github.md`): ejecutado el 20-nov (PR 107 y 110); semana de observación hasta el 27-nov y prueba de silencio pendientes.
+- **Artefacto «Evaluación FinOps del ecosistema»:** actualizado el 25-nov (medidas, frentes, alertas, pagos, GitHub, y secciones nuevas de gasto por negocio, pagos próximos y presupuestos).
 
 ## Hallazgos del 14-oct (histórico; rescatado el 2026-12-23)
 
@@ -34,7 +57,7 @@ La sesión «FinOps Sesion Principal» (creada el 11/10; unos 400.000 tokens de 
 2. Comunicar a SeguroLoTengo que el WAF cuesta ~16 USD al mes (no los 9–11 que estimó).
 3. GitHub: calibrar la estimación con Facturación → Uso de `segurolotengopy` (solo lo ve Andres).
 4. OCI (sesión vencida: `oci session authenticate`) y Meta (sin sesión; sirve el CSV de Facturación) siguen sin medir; PRETSO e Hipatia producción tampoco se exportan.
-5. **Accesos:** no existe la cuenta de servicio de solo lectura `finops-lectura` de Google; las lecturas de octubre usaron cuentas de usuario del titular. El perfil `finops` de AWS apunta al usuario de Administradores: se lee asumiendo el rol `finops-lectura`. Decidir si se otorgan los roles de lectura y documentarlo en `docs/04-accesos.md`.
+5. **Accesos:** no existe la cuenta de servicio de solo lectura `finops-lectura` de Google; las lecturas de octubre usaron cuentas de usuario del titular. En AWS se lee asumiendo el rol `finops-lectura`. Decidir si se otorgan los roles de lectura y documentarlo en `docs/04-accesos.md`.
 6. Serie diaria de cuota: **reactivada el 16/10**; hueco del 14 al 16 en `datos/claude/serie-cuota.tsv`. Su modelo se fija en el panel «Programadas».
 7. Archivos **sin versionar en la carpeta principal** de FinOps (otra sesión los dejó): medición de tokens del 14/10, encargo del 14/10, el bloque `2026-10-cuota-estabilidad-y-delegacion.md`, el informe de auditoría y un bloque «Hallazgos del 14-oct» en el `ESTADO.md` de esa carpeta. Andres decide si se llevan a commit.
 
@@ -44,7 +67,7 @@ La sesión «FinOps Sesion Principal» (creada el 11/10; unos 400.000 tokens de 
 
 ### Pendientes, por orden
 1. **Exportación de facturación a BigQuery — opción B (US multirregional): septiembre COMPLETO, línea base de Google v1.0 (2026-10-04).** Cuenta principal (…3EC8): bruto 10,40, créditos −10,40, neto 0,00 (98 % NovuChat); incluye una **instancia mínima fija de `novuchat-demo`, USD 0,54 por día desde el 17/09 (~16 al mes)**. Cuenta C: **Gemini API 24,91 USD** (21,74 el 29 y 30/09 —baterías de pruebas y concurso de Bellido, con credencial de producción y modelos no-lite—, 3,17 el resto). **El export sí muestra el consumo prepago de Gemini** (hipótesis contraria refutada) y el pronóstico de USD 169 de la consola es extrapolación, no gasto. Créditos de la principal: promoción mensual 5,18 + capa gratuita 5,22; **tope y vencimiento de la promoción sin verificar** (solo los ve Andres). PRETSO (…5B3F) e Hipatia producción (…44F7) siguen **sin medición**: no se exportan. Rutina del 06/10 solo como confirmación. Documentos: `mediciones/gcp/2026-09-linea-base-cuenta-{c,principal}.md`.
-2. **AWS: hecho.** Rol `finops-lectura` creado el 2026-10-01 con la sesión de la raíz, por autorización expresa de Andres; la raíz ya tiene MFA y no tiene claves de acceso; su sesión se cerró. `Andres_Alberdi_1` (grupo Administradores) ya puede asumir el rol sin permisos adicionales (verificado con el simulador de IAM y con una consulta real). **Línea base:** `mediciones/aws/2026-09-linea-base.md` v0.2 (septiembre **USD 5,30**, corregido el 2026-10-11 tras relectura del 4/10; la v0.1 decía 4,96; agosto en cero; octubre 1–3: 1,17, el doble de ritmo). A vigilar: AWS Transfer Family (se factura por hora).
+2. **AWS: hecho.** Rol `finops-lectura` creado el 2026-10-01 con la sesión de la raíz, por autorización expresa de Andres; la raíz ya tiene MFA y no tiene claves de acceso; su sesión se cerró. Un administrador ya puede asumir el rol sin permisos adicionales (verificado con el simulador de IAM y con una consulta real). **Línea base:** `mediciones/aws/2026-09-linea-base.md` v0.2 (septiembre **USD 5,30**, corregido el 2026-10-11 tras relectura del 4/10; la v0.1 decía 4,96; agosto en cero; octubre 1–3: 1,17, el doble de ritmo). A vigilar: AWS Transfer Family (se factura por hora).
 3. **Palanca A (sesión principal en Sonnet):** Andres informó el 2026-10-01 que una sesión nueva en Code arranca en Sonnet. No verificado desde aquí con `get_session` (no hay una sesión creada después de su prueba que se pueda leer). Se da por confirmada por su observación; avisar a SeguridadGeneral.
 4. **Firestore fuera de `us-east1`** (`mediciones/gcp/2026-09-firestore-regiones.md`): seis bases en `nam5`, dos en `us-central1`. **`nam5` y `us-east1` cuestan lo mismo** (almacenamiento 0,18 USD/GiB-mes; lecturas 0,06, escrituras 0,18, borrados 0,02 por 100 000); `us-central1` es más barato (0,15 y mitad en operaciones). Migrar de `nam5` a `us-east1` no ahorra. Medir el costo real antes de proponer nada; `pretso-prod` (vacía) es la única barata de mover y es decisión de PRETSO y de Andres.
 5. **Bloque 2 (línea base):** en curso. Hecho: Claude (cuota), AWS (septiembre **5,30 USD**, corregido el 2026-10-11; octubre 1–3: 1,17), Google (septiembre completo; cuenta C 24,91 USD de Gemini, principal neto 0), Meta (0,06 USD), GitHub (**USD 4,00 al mes** fijos, el plan Pro de `segurolotengopy`; Actions facturable USD 0; presupuesto de Actions de `segurolotengopy` **subido de USD 0 a USD 10 el 2026-10-02** por orden de Andres (con «detener el uso» y alertas activas; la de `AndresAlberdi` sigue en USD 0); la cuota de 3.000 minutos es una sola y la comparten tres negocios, septiembre usó el 98,6 %; verificado con las pantallas de Facturación) y **OCI (USD 0,00 en agosto y septiembre, medido con la CLI)** (`mediciones/oci/2026-09-linea-base.md`): cómputo al 96–99 % de lo gratuito; el hallazgo H-13 de «150 GB de bloque» **no existe**; el bucket de respaldos tiene 3,25 GiB y **la retención de 14 días no se aplica** (el respaldo diario creció de 183 a 326 MiB en 4 días, 80 % la base de datos de n8n; el tope gratuito de 20 GB se alcanzaría hacia mediados de noviembre, centavos); **memoria de la VM al 21,5 %: a 1,5 puntos de la condición de recuperación por inactividad de Oracle** (limpiar la VM podría empeorar ese riesgo). Falta: n8n (corre en esa misma VM, sin costo propio) y el cierre exacto de GitHub (Andres, Facturación y planes → Uso).
